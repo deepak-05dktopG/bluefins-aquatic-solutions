@@ -1,4 +1,4 @@
-/**
+﻿/**
  * What it is: Admin panel page (Members list/manage screen).
  * Non-tech note: Admins use this to view members and manage member actions.
  */
@@ -136,7 +136,7 @@ export default function Members() {
 	const [planType, setPlanType] = React.useState('')
 	const [page, setPage] = React.useState(1)
 	const [limit, setLimit] = React.useState(25)
-	const [sort, setSort] = React.useState('createdAt')
+	const [sort, setSort] = React.useState('joinDate')
 	const [order, setOrder] = React.useState('desc')
 
 	const [items, setItems] = React.useState([])
@@ -471,8 +471,10 @@ export default function Members() {
 							<option value={100}>100 / page</option>
 						</select>
 						<select value={`${sort}:${order}`} onChange={e => { setPage(1); const [sf, od] = String(e.target.value).split(':'); setSort(sf); setOrder(od) }} style={{ padding: '12px 14px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(10,14,39,0.6)', color: 'rgba(255,255,255,0.9)', outline: 'none' }}>
-							<option value="createdAt:desc">Newest</option>
-							<option value="createdAt:asc">Oldest</option>
+							<option value="joinDate:desc">Join Date (Newest)</option>
+							<option value="joinDate:asc">Join Date (Oldest)</option>
+							<option value="createdAt:desc">Registered (Newest)</option>
+							<option value="createdAt:asc">Registered (Oldest)</option>
 							<option value="expiryDate:asc">Expiry (soonest)</option>
 							<option value="expiryDate:desc">Expiry (latest)</option>
 							<option value="name:asc">Name (A-Z)</option>
@@ -713,3 +715,4 @@ export default function Members() {
 		</div>
 	);
 }
+
