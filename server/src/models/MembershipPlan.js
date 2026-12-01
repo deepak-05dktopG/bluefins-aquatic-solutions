@@ -12,7 +12,7 @@ const categoryPriceSchema = new mongoose.Schema(
 	},
 	{ _id: false }
 )
-
+ 
 const membershipPlanSchema = new mongoose.Schema(
 	{
 		planName: { type: String, required: true, trim: true },

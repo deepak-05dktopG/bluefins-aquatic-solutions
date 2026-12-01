@@ -160,6 +160,14 @@ const clampInt = (value, { min, max, fallback }) => {
 	return Math.max(min, Math.min(max, n))
 };
 
+const parseDateOnlyQuery = value => {
+	const date = String(value || '').trim()
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
+	const parsed = new Date(`${date}T00:00:00.000Z`)
+	if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return null
+	return parsed
+}
+
 // Parses a date string (YYYY-MM-DD or DD/MM/YYYY) into year, month, day parts
 const parseDateOnlyParts = value => {
 	const s = value == null ? '' : String(value).trim()
@@ -1281,8 +1289,27 @@ export const razorpayWebhook = asyncHandler(async (req, res) => {
 
 // Returns paginated, searchable member list with plan details and attendance counts for admin panel
 export const listMembers = asyncHandler(async (req, res) => {
-	const { q, status, paymentStatus, planType, planId, page, limit, sort, order } = req.query
+	const { q, status, paymentStatus, planType, planId, joinDateFrom, joinDateTo, page, limit, sort, order } = req.query
 	const filter = {}
+	const hasJoinDateFrom = joinDateFrom != null && String(joinDateFrom).trim() !== ''
+	const hasJoinDateTo = joinDateTo != null && String(joinDateTo).trim() !== ''
+	const startDate = hasJoinDateFrom ? parseDateOnlyQuery(joinDateFrom) : null
+	const endDate = hasJoinDateTo ? parseDateOnlyQuery(joinDateTo) : null
+	if ((hasJoinDateFrom && !startDate) || (hasJoinDateTo && !endDate)) {
+		return res.status(400).json({ success: false, message: 'Join date filters must be valid dates (YYYY-MM-DD)' })
+	}
+	if (startDate && endDate && startDate > endDate) {
+		return res.status(400).json({ success: false, message: 'Join date start must be on or before the end date' })
+	}
+	if (startDate || endDate) {
+		filter.joinDate = {}
+		if (startDate) filter.joinDate.$gte = startDate
+		if (endDate) {
+			const dayAfterEndDate = new Date(endDate)
+			dayAfterEndDate.setUTCDate(dayAfterEndDate.getUTCDate() + 1)
+			filter.joinDate.$lt = dayAfterEndDate
+		}
+	}
 	if (status) {
 		if (['active', 'expired'].includes(String(status))) {
 			filter.status = String(status)

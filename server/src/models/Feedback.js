@@ -12,7 +12,7 @@ const feedbackSchema = new mongoose.Schema({
     trim: true,
     minlength: [2, 'Name must be at least 2 characters'],
     maxlength: [50, 'Name cannot exceed 50 characters']
-  },
+  }, 
   email: {
     type: String,
     required: [true, 'Email is required'],

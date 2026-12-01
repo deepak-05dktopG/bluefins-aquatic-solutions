@@ -11,7 +11,7 @@ const memberSchema = new mongoose.Schema(
 		phone: { type: String, required: true, trim: true },
 		age: { type: Number, min: 0 },
 		gender: { type: String, enum: ['male', 'female', 'other'], default: 'other' },
-
+		
 		planId: { type: mongoose.Schema.Types.ObjectId, ref: 'MembershipPlan', required: true },
 		planType: { type: String },
 		category: { type: String, enum: ['infant', 'kids', 'adult'] },

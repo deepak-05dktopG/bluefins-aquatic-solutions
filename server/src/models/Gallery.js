@@ -42,7 +42,7 @@ const gallerySchema = new mongoose.Schema(
   {
     timestamps: true
   }
-);
+); 
 
 // Index for faster queries
 gallerySchema.index({ isActive: 1, displayOrder: 1 });

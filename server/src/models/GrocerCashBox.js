@@ -44,7 +44,7 @@ const grocerCashBoxSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
+ 
 // Mongoose model lookup pattern to prevent OverwriteModelError in hot reloads
 const GrocerCashBox = mongoose.models.GrocerCashBox || mongoose.model('GrocerCashBox', grocerCashBoxSchema);
 

@@ -134,6 +134,8 @@ export default function Members() {
 	const [q, setQ] = React.useState('')
 	const [status, setStatus] = React.useState('')
 	const [planType, setPlanType] = React.useState('')
+	const [joinDateFrom, setJoinDateFrom] = React.useState('')
+	const [joinDateTo, setJoinDateTo] = React.useState('')
 	const [page, setPage] = React.useState(1)
 	const [limit, setLimit] = React.useState(25)
 	const [sort, setSort] = React.useState('joinDate')
@@ -163,12 +165,14 @@ export default function Members() {
 		if (q.trim()) params.set('q', q.trim())
 		if (status) params.set('status', status)
 		if (planType) params.set('planId', planType) // planType state now stores planId
+		if (joinDateFrom) params.set('joinDateFrom', joinDateFrom)
+		if (joinDateTo) params.set('joinDateTo', joinDateTo)
 		params.set('page', String(page))
 		params.set('limit', String(limit))
 		params.set('sort', sort)
 		params.set('order', order)
 		return `${apiBase}/membership/members?${params.toString()}`
-	}, [apiBase, limit, order, page, planType, q, sort, status])
+	}, [apiBase, joinDateFrom, joinDateTo, limit, order, page, planType, q, sort, status])
 
 	const load = React.useCallback(async () => {
 		setLoading(true)
@@ -464,6 +468,14 @@ export default function Members() {
 								<option key={p._id} value={p._id}>{p.planName} ({p.type})</option>
 							))}
 						</select>
+						<label style={{ display: 'flex', flexDirection: 'column', gap: '6px', color: 'rgba(255,255,255,0.65)', fontSize: '0.8rem' }}>
+							Join date from
+							<input type="date" value={joinDateFrom} max={joinDateTo || undefined} onChange={e => { setPage(1); setJoinDateFrom(e.target.value) }} aria-label="Join date from" style={{ padding: '10px 12px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(10,14,39,0.6)', color: 'rgba(255,255,255,0.9)', outline: 'none' }} />
+						</label>
+						<label style={{ display: 'flex', flexDirection: 'column', gap: '6px', color: 'rgba(255,255,255,0.65)', fontSize: '0.8rem' }}>
+							Join date to
+							<input type="date" value={joinDateTo} min={joinDateFrom || undefined} onChange={e => { setPage(1); setJoinDateTo(e.target.value) }} aria-label="Join date to" style={{ padding: '10px 12px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(10,14,39,0.6)', color: 'rgba(255,255,255,0.9)', outline: 'none' }} />
+						</label>
 						<select value={limit} onChange={e => { setPage(1); setLimit(Number(e.target.value)) }} style={{ padding: '12px 14px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(10,14,39,0.6)', color: 'rgba(255,255,255,0.9)', outline: 'none' }}>
 							<option value={10}>10 / page</option>
 							<option value={25}>25 / page</option>

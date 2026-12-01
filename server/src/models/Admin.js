@@ -40,4 +40,4 @@ adminSchema.index({ adminId: 1 }, { unique: true, sparse: true })
 
 const Admin = mongoose.models.Admin || mongoose.model('Admin', adminSchema)
 
-export default Admin
+export default Admin 

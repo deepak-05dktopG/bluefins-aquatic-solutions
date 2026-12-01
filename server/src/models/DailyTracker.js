@@ -13,5 +13,5 @@ const dailyTrackerSchema = new mongoose.Schema({
   memberId: { type: mongoose.Schema.Types.ObjectId, ref: 'Member' },
   paymentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Payment' },
 }, { timestamps: true });
-
+ 
 export default mongoose.model('DailyTracker', dailyTrackerSchema);

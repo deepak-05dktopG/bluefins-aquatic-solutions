@@ -48,5 +48,5 @@ postSchema.pre('validate', function(next) {
 });
 
 const Post = mongoose.model('Post', postSchema);
-
+ 
 export default Post;
